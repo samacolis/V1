@@ -168,7 +168,7 @@ from django.views.decorators.cache import cache_page
 @api_view(['GET'])
 @permission_classes([AllowAny])
 @cache_page(60 * 1) # Cache la réponse pendant 60 secondes
-def track_colis(request, id):
+def track_colis(request, id, version=None):
     """
     Endpoint public pour suivre un colis par son UUID.
     """
