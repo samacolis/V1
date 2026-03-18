@@ -262,3 +262,7 @@ STATICFILES_DIRS = [
 # Media files (user uploaded files) configuration
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media' # Where user uploaded files will be stored
+
+# Email settings for development
+if DEBUG:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

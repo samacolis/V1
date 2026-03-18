@@ -3,6 +3,7 @@ from django.db import models
 import uuid
 from datetime import timedelta
 from django.utils import timezone
+import os
 
 class CustomUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
@@ -11,7 +12,7 @@ class CustomUserManager(BaseUserManager):
         email = self.normalize_email(email)
         user = self.model(email=email, **extra_fields)
         user.set_password(password)
-        user.is_active = False # L'utilisateur n'est pas actif tant que l'email n'est pas vérifié
+        user.is_active = True if os.getenv('DEVELOPMENT_MODE') == 'True' else False # Active par défaut en développement
         user.email_verification_token = str(uuid.uuid4()) # Générer un jeton de vérification
         user.email_token_expires = timezone.now() + timedelta(hours=24) # Le jeton expire dans 24 heures
         user.save(using=self._db)

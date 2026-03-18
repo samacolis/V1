@@ -1,10 +1,9 @@
 from django.conf import settings
 from django.db import models
 import uuid
-from django.contrib.auth import get_user_model # Importez get_user_model
 
 class Client(models.Model):
-    user = models.OneToOneField(get_user_model(), on_delete=models.CASCADE, related_name='client_profile', null=True, blank=True) # Lien vers le modèle utilisateur actif
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='client_profile', null=True, blank=True) # Lien vers le modèle utilisateur actif
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     nom = models.CharField(max_length=100, blank=True)
     prenom = models.CharField(max_length=100, blank=True)
